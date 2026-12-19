@@ -37,6 +37,9 @@ jobs:
 
       - name: Build debug APK
         run: |
+          # gradle.properties pins org.gradle.java.home to the author's Windows
+          # JDK; drop that line so Gradle uses the JDK set up above.
+          sed -i '/^org\.gradle\.java\.home/d' gradle.properties
           gradle --version
           gradle --no-daemon --stacktrace assembleGithubDebug
 
